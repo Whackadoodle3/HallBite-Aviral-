@@ -1,5 +1,5 @@
 # HallBite
-
+This is the link for the website : "https://hallbite-aviral.netlify.app"
 A client-side hostel mess portal (built with SNVH mess dishes) that lets students check the menu, rate dishes, vote in polls, and share feedback—along with an admin dashboard for managing items, polls, and feedback.
 
 Everything runs in the browser using HTML, CSS, JavaScript, and `localStorage`, so no backend setup is required.
