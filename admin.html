@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HallBite – Admin Dashboard</title>
+  <link rel="icon" href="iitkgp_logo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Login Screen (Admin Access Restriction) -->
+  <section id="loginSection" class="container">
+    <div class="card" style="max-width: 420px; margin: 5rem auto;">
+      <h2>Mess Admin Login</h2>
+      <p class="meta" style="margin-bottom: 1rem;">Demo: admin@hallbite.com / admin123</p>
+      <form id="loginForm">
+        <input type="email" id="adminEmail" placeholder="Email (admin@hallbite.com)" required />
+        <input type="password" id="adminPassword" placeholder="Password (admin123)" required />
+        <button type="submit">Login</button>
+      </form>
+      <p id="loginError" class="error"></p>
+      <a href="index.html" class="back-home-link">← Back to Portal</a>
+    </div>
+  </section>
+
+  <!-- Main Admin Dashboard -->
+  <div id="adminDashboard" class="hidden">
+
+    <!-- Navbar matching Student Portal -->
+    <header class="navbar">
+      <div class="nav-left">
+        <button type="button" id="adminBackBtn" class="back-btn hidden" onclick="adminGoBack()" aria-label="Back">←</button>
+        <h1 class="logo">HallBite Admin</h1>
+      </div>
+
+      <!-- Pure Hover-Only Hamburger Menu -->
+      <div class="menu-wrapper">
+        <button type="button" class="hamburger" aria-label="Admin Menu">☰</button>
+        <nav class="nav-menu">
+          <button type="button" onclick="showAdminTab('adminStats')">Dashboard Stats</button>
+          <button type="button" onclick="showAdminTab('adminMenu')">Menu Management</button>
+          <button type="button" onclick="showAdminTab('adminFeedback')">Feedback Management</button>
+          <button type="button" onclick="showAdminTab('adminPolls')">Poll Management</button>
+          <a href="index.html" class="admin-link">Portal Home</a>
+          <button type="button" class="danger" id="logoutBtn">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- TAB 1: DASHBOARD STATISTICS (default view after login) -->
+      <section id="adminStats" class="admin-tab-section">
+        <h2>Dashboard Statistics</h2>
+        <div id="statsContainer" class="stats-grid"></div>
+
+        <h3>Quick Actions</h3>
+        <div class="grid">
+          <div class="card animate-card">
+            <h4>🍽️ Menu Management</h4>
+            <p class="meta">Add, edit, delete dishes or mark Today's Special.</p>
+            <button type="button" onclick="showAdminTab('adminMenu')">Open Menu →</button>
+          </div>
+          <div class="card animate-card" style="animation-delay: 60ms">
+            <h4>💬 Feedback Management</h4>
+            <p class="meta">Review anonymous student suggestions &amp; update status.</p>
+            <button type="button" onclick="showAdminTab('adminFeedback')">Open Feedback →</button>
+          </div>
+          <div class="card animate-card" style="animation-delay: 120ms">
+            <h4>📊 Poll Management</h4>
+            <p class="meta">Launch new meal polls &amp; monitor live voting results.</p>
+            <button type="button" onclick="showAdminTab('adminPolls')">Open Polls →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MENU MANAGEMENT -->
+      <section id="adminMenu" class="admin-tab-section hidden">
+        <h2>Menu Management</h2>
+        <div class="card animate-card">
+          <form id="dishForm">
+            <input type="hidden" id="dishId" />
+            <input type="text" id="dishName" placeholder="Dish name" required />
+
+            <select id="dishDay" required>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+
+            <select id="dishMeal" required>
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Snacks</option>
+              <option>Dinner</option>
+            </select>
+
+            <select id="dishCategory" required>
+              <option>Veg</option>
+              <option>Non-Veg</option>
+              <option>Special</option>
+              <option>Dessert</option>
+            </select>
+
+            <input type="url" id="dishImage" placeholder="Image URL (optional)" />
+            <textarea id="dishDescription" placeholder="Short description" rows="2"></textarea>
+
+            <label style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.75rem;">
+              <input type="checkbox" id="dishSpecial" style="width: auto; margin: 0;" />
+              Mark as Today's Special
+            </label>
+
+            <button type="submit">Save Dish</button>
+          </form>
+        </div>
+
+        <h3>All Menu Items</h3>
+        <div id="adminMenuList"></div>
+      </section>
+
+      <!-- TAB 3: FEEDBACK MANAGEMENT -->
+      <section id="adminFeedback" class="admin-tab-section hidden">
+        <h2>Feedback Management</h2>
+        <div id="adminFeedbackList"></div>
+      </section>
+
+      <!-- TAB 4: POLL MANAGEMENT -->
+      <section id="adminPolls" class="admin-tab-section hidden">
+        <h2>Poll Management</h2>
+        <div class="card animate-card">
+          <form id="pollForm">
+            <input type="text" id="pollQuestion" placeholder="Poll question..." required />
+            <input
+              type="text"
+              id="pollOptions"
+              placeholder="Options comma se separate karo (e.g. Biryani, Pasta, Dosa)"
+              required
+            />
+            <button type="submit">Create Poll</button>
+          </form>
+        </div>
+
+        <h3>Active Polls &amp; Results</h3>
+        <div id="adminPollsList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Order important hai: pehle data.js, phir admin.js -->
+  <script src="data.js?v=3"></script>
+  <script src="admin.js?v=3"></script>
+</body>
+</html>

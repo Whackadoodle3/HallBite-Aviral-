@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HallBite – IIT Kharagpur Mess Portal</title>
+  <link rel="icon" href="iitkgp_logo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Top-level guaranteed navigation helpers (never undefined) -->
+  <script>
+    window.enterAsStudent = function () {
+      sessionStorage.setItem("portalRole", "student");
+      if (typeof tabHistory !== "undefined") tabHistory = ["menu"];
+      const entry = document.getElementById("entryScreen");
+      const portal = document.getElementById("studentPortal");
+      if (entry) entry.classList.add("hidden");
+      if (portal) portal.classList.remove("hidden");
+      if (typeof showTab === "function") showTab("menu", false);
+      if (typeof positionDayPill === "function") {
+        requestAnimationFrame(positionDayPill);
+      }
+    };
+
+    window.backToEntry = function () {
+      sessionStorage.removeItem("portalRole");
+      const entry = document.getElementById("entryScreen");
+      const portal = document.getElementById("studentPortal");
+      if (portal) portal.classList.add("hidden");
+      if (entry) entry.classList.remove("hidden");
+    };
+
+    window.toggleMenu = function () {};
+    window.closeMenu = function () {};
+  </script>
+</head>
+<body>
+
+  <!-- ENTRY SCREEN: IIT Kharagpur Modern Glass Portal -->
+  <section id="entryScreen" class="entry-screen">
+
+    <div class="portal-topbar">
+      <div class="portal-brand">
+        <img
+          src="iitkgp_logo.jpg"
+          alt="IIT Kharagpur Logo"
+          class="portal-logo-img"
+        />
+        <div class="portal-brand-text">
+          <p class="portal-institute">Indian Institute of Technology Kharagpur</p>
+          <p class="portal-sub">SNVH Hall of Residence • HallBite Smart Mess Portal</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="portal-center">
+      <div class="portal-heading">
+        <h1>Welcome to <span>HallBite</span></h1>
+        <p>Select your portal to check menus, rate meals, vote in polls, or manage the mess.</p>
+      </div>
+
+      <div class="role-grid">
+        <button type="button" class="role-card student-card" onclick="enterAsStudent()">
+          <div class="role-icon">🎓</div>
+          <div class="role-text">
+            <h3>Student Login</h3>
+            <span>Click here to explore menus &amp; rate meals.</span>
+          </div>
+        </button>
+
+        <a href="admin.html" class="role-card admin-card">
+          <div class="role-icon">🛡️</div>
+          <div class="role-text">
+            <h3>Admin Login</h3>
+            <span>Click here to manage menus &amp; feedback.</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <footer class="portal-footer">
+      HallBite • Smart Mess Experience &amp; Food Management Platform • IIT Kharagpur
+    </footer>
+
+  </section>
+
+  <!-- STUDENT PORTAL (opens directly on Mess Menu) -->
+  <div id="studentPortal" class="hidden">
+
+    <header class="navbar">
+      <div class="nav-left">
+        <button type="button" id="backBtn" class="back-btn hidden" onclick="goBack()" aria-label="Back">←</button>
+        <h1 class="logo">HallBite</h1>
+      </div>
+
+      <!-- Pure Hover-Only Hamburger Menu -->
+      <div class="menu-wrapper">
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          ☰
+        </button>
+
+        <nav id="navMenu" class="nav-menu">
+          <button type="button" onclick="showTab('menu');">Mess Menu</button>
+          <button type="button" onclick="showTab('ratings');">Food-O-Meter</button>
+          <button type="button" onclick="showTab('community');">Polls &amp; Feedback</button>
+          <button type="button" onclick="backToEntry()">Home</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- TAB 1: MESS MENU (default visible view after Student Login) -->
+      <section id="menu" class="tab-section">
+        <h2>Weekly Mess Menu</h2>
+
+        <!-- iPhone/Instagram-style Sliding Day Pill -->
+        <div id="dayButtons" class="day-bar segmented-slider">
+          <span class="day-slider-pill" id="daySliderPill"></span>
+          <button type="button" onclick="selectDay('Monday')">Mon</button>
+          <button type="button" onclick="selectDay('Tuesday')">Tue</button>
+          <button type="button" onclick="selectDay('Wednesday')">Wed</button>
+          <button type="button" onclick="selectDay('Thursday')">Thu</button>
+          <button type="button" onclick="selectDay('Friday')">Fri</button>
+          <button type="button" onclick="selectDay('Saturday')">Sat</button>
+          <button type="button" onclick="selectDay('Sunday')">Sun</button>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="filters">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search any dish (e.g. Pasta)..."
+            oninput="renderMenu()"
+          />
+
+          <select id="mealFilter" onchange="renderMenu()">
+            <option value="All">All Meals</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Dinner">Dinner</option>
+          </select>
+
+          <select id="categoryFilter" onchange="renderMenu()">
+            <option value="All">All Categories</option>
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Special">Special</option>
+            <option value="Dessert">Dessert</option>
+          </select>
+        </div>
+
+        <div id="menuContainer" class="grid"></div>
+      </section>
+
+      <!-- TAB 2: KGP FOOD-O-METER -->
+      <section id="ratings" class="tab-section hidden">
+        <h2>KGP Food-O-Meter</h2>
+
+        <div id="ratingHighlights" class="grid"></div>
+
+        <h3>Rate Your Meals</h3>
+        <div id="ratingsContainer" class="grid"></div>
+      </section>
+
+      <!-- TAB 3: POLLS & FEEDBACK -->
+      <section id="community" class="tab-section hidden">
+        <h2>The Great Mess Poll</h2>
+        <div id="pollsContainer"></div>
+
+        <h2 style="margin-top: 2.2rem;">Anonymous Feedback Corner</h2>
+        <div class="card">
+          <p class="meta" style="margin-bottom: 0.75rem;">🕵️ 100% Anonymous — your identity is never recorded.</p>
+          <form id="feedbackForm">
+            <select id="feedbackCategory" required>
+              <option value="Food Quality">🍲 Food Quality</option>
+              <option value="Hygiene">🧼 Hygiene</option>
+              <option value="Variety">🍱 Variety</option>
+              <option value="Other">💬 Other</option>
+            </select>
+
+            <textarea
+              id="feedbackMessage"
+              placeholder="Apna anonymous feedback ya suggestion likho..."
+              rows="3"
+              required
+            ></textarea>
+
+            <button type="submit">Submit Feedback</button>
+          </form>
+        </div>
+
+        <h3>Feedback Board</h3>
+        <div id="feedbackBoard"></div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Cache-busted scripts: pehle data.js, phir script.js -->
+  <script src="data.js?v=7"></script>
+  <script src="script.js?v=7"></script>
+</body>
+</html>
