@@ -6,6 +6,34 @@ Everything runs in the browser using HTML, CSS, JavaScript, and `localStorage`, 
 
 ## Features
 
+🔄 Dual-Interface Architecture
+
+Student Portal: A clean, responsive interface tailored for daily student interaction with mess services.
+
+Admin Dashboard: A dedicated workspace built for mess representatives and administrators to manage operations efficiently.
+
+👨‍🎓 Student Portal
+
+Weekly Mess Menu: View the complete weekly meal schedule with built-in search and filter capabilities to easily find specific dishes or meal times.
+
+Food-O-Meter: Rate individual dishes and meals to provide direct, actionable quality feedback.
+
+
+Community & Engagement:
+
+Vote and participate in mess-related polls.
+
+Submit anonymous feedback regarding food quality, hygiene, or service.
+
+🛠️ Admin Dashboard
+
+Statistical Overview: View real-time analytics and summaries of dish ratings, poll results, and feedback trends.
+
+Menu Management (CRUD): Easily create, read, update, and delete dishes and weekly menu items.
+
+Feedback Tracking: Monitor incoming student feedback and update its resolution status.
+
+Poll Creation: Create, manage, and publish new polls for students to vote on.
 ### Student Portal (`index.html`)
 - **Home:** Today's specials, top-rated dish highlight, and active poll preview
 - **Mess Menu:** Search and filter dishes easily
